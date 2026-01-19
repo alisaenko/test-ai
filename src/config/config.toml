@@ -1,0 +1,31 @@
+[openai]
+model="gpt-5-nano" # price - gpt-5 / 25
+#model="gpt-5-mini" # price - gpt-5 / 5
+#model="gpt-5"
+
+prompt="""
+Analyze the article below and provide the following:
+Summary: Write a single, clear sentence that highlights the key points of the article.
+Topics: Identify up to five distinct main topics or themes, and present them as a semicolon-separated list.
+Ignore irrelevant details and use concise, precise language. Format your response as two labeled blocks, with 'Summary:' always first, followed by 'Topics:'.
+If the article is not in English, translate and provide your response in English.
+
+"""
+
+[db]
+path='data/chroma_db'
+collection_name='articles'
+
+[site]
+url_locator='//*[local-name()="loc" and namespace-uri()="http://www.sitemaps.org/schemas/sitemap/0.9"]'
+max_items=10
+
+[site.yahoo]
+sitemap='https://www.yahoo.com/news-sitemap.xml'
+article_selector='div[data-article-body] p'
+
+[site.bbc]
+sitemap='https://www.bbc.com/sitemaps/https-sitemap-com-news-1.xml'
+article_selector='article'
+
+

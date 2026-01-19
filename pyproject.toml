@@ -1,0 +1,28 @@
+[project]
+name = "test_ai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "chromadb>=1.4.1",
+    "click>=8.3.1",
+    "load-dotenv>=0.1.0",
+    "munch>=4.0.0",
+    "openai>=2.15.0",
+    "playwright>=1.57.0",
+    "requests>=2.32.5",
+    "toml>=0.10.2",
+]
+
+[project.scripts]
+test-ai = "main:cli"
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-data]
+my_cli = ["config/*.toml"]
+
+#uv run playwright install chromium
